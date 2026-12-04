@@ -175,6 +175,8 @@ describe('VuePageStack', () => {
     await navigate(PageA, '/a', NAVIGATION_ACTIONS.back, -1);
     expect(wrapper.find('section').attributes('data-page')).toBe('page-a');
     expect(wrapper.find('input').element.value).toBe('alpha');
+    await wrapper.find('input').setValue('alpha after back');
+    expect(wrapper.find('[data-testid="value"]').text()).toBe('alpha after back');
 
     await navigate(PageB, '/b', NAVIGATION_ACTIONS.push);
     expect(wrapper.find('section').attributes('data-page')).toBe('page-b');
