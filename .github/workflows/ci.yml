@@ -27,6 +27,9 @@ jobs:
           - node: 22
             vue: 3.5.31
             vue_router: 4.6.4
+          - node: 22
+            vue: 3.5.47
+            vue_router: 4.6.4
 
     env:
       HUSKY: 0
@@ -50,7 +53,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Switch Vue compatibility target
-        run: pnpm add --no-save vue@${{ matrix.vue }} vue-router@${{ matrix.vue_router }}
+        run: pnpm add --save-exact vue@${{ matrix.vue }} vue-router@${{ matrix.vue_router }}
 
       - name: Run lint
         run: pnpm run lint
